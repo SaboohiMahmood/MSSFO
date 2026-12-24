@@ -25,5 +25,5 @@ for D = [10 20]
      end
     
     fprintf('\n-------------------------------------------------------\n\n')
-    Run_SFO_CEC(Runs, fhd, D, fistar);
+    Run_MSSFO_CEC_Updated(Runs, fhd, D, fistar);
 end
