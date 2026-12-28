@@ -111,11 +111,12 @@ for it = 2:maxgen
         for i=1:N
             %Lambda based on PD . Eq 7
             lambda = (2 * unifrnd(0, 1) * PD) - PD; 
+            ut = umax + (umax-umin) * exp(power(-25*it/maxgen,3));
             
              Smean = mean(X(i, :)); 
 
             % Update Sailfish position based on Eq. 6
-              X(i, :) = gbest -  lambda.* ( unifrnd(0,1).*(Smean - X(i, :)) );
+              X(i, :) = ut * gbest -  lambda.* ( unifrnd(0,1).*(Smean - X(i, :)) );
 
             %Adjust boundaries 
             Flag4ub = X(i, :) > ub';
