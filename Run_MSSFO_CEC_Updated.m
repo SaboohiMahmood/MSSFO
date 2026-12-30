@@ -26,8 +26,7 @@ ub=100;
 lb=-100;
 num_prbs = 10;
 A = 4.0;
-umin = 0.4;
-umax = 0.9;
+
 
 lu = [-100 * ones(1, dim); 100 * ones(1, dim)];
 
@@ -111,12 +110,12 @@ for it = 2:maxgen
         for i=1:N
             %Lambda based on PD . Eq 7
             lambda = (2 * unifrnd(0, 1) * PD) - PD; 
-            ut = umax + (umax-umin) * exp(power(-25*it/maxgen,3));
+            
             
              Smean = mean(X(i, :)); 
 
             % Update Sailfish position based on Eq. 6
-              X(i, :) = ut * gbest -  lambda.* ( unifrnd(0,1).*(Smean - X(i, :)) );
+              X(i, :) = gbest -  lambda.* ( unifrnd(0,1).*(Smean - X(i, :)) );
 
             %Adjust boundaries 
             Flag4ub = X(i, :) > ub';
@@ -163,6 +162,7 @@ for it = 2:maxgen
         % Replace worst sailfish with best sardine if it is better
         if min_s < min_val2
             X(yy,:) = X2(min_val,:);
+            fitness(yy) = min_s;
             X2(min_val,:)=[];
             fitness2(min_val) = [];
             sN = sN-1;
